@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->text('details')->nullable();
-            $table->enum('status', ['pending', 'completed'])->default('pending');
+            $table->enum('status', ['new', 'in_progress', 'completed'])->default('new');
             $table->date('due_date');
             $table->timestamps();
         });

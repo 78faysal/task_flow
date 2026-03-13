@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Task;
 use Illuminate\Http\Request;
 
 class Taskcontroller extends Controller
@@ -31,7 +32,7 @@ class Taskcontroller extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'details' => 'nullable|string',
-            'status' => 'required|in:pending,completed',
+            'status' => 'required|in:new,in_progress,completed',
             'due_date' => 'required|date',
         ]);
 
@@ -53,14 +54,7 @@ class Taskcontroller extends Controller
      */
     public function edit(string $id)
     {
-        $task = Task::findOrFail($id);
-
-        $validated = request()->validate([
-            'name' => 'sometimes|required|string|max:255',
-            'details' => 'sometimes|nullable|string',
-            'status' => 'sometimes|required|in:pending,completed',
-            'due_date' => 'sometimes|required|date',
-        ]);
+        //
     }
 
     /**
@@ -68,7 +62,17 @@ class Taskcontroller extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $task = Task::findOrFail($id);
+        
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'details' => 'nullable|string',
+            'status' => 'required|in:new,in_progress,completed',
+            'due_date' => 'required|date',
+        ]);
+
+        $task->update($validated);
+        return response()->json($task);
     }
 
     /**
